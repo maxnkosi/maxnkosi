@@ -1,312 +1,288 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>max nkosi</title>
-<meta name="description" content="Max Nkosi. Art, design, technology.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Max Nkosi, design generalist</title>
+<meta name="claude:search" content="A personal website concept for a design generalist, laid out like a debut album sleeve. A cobalt cover with a record sliding out, a tracklist of selected product design work, the range across design, technology and film, liner notes and credits for contact. Bold condensed poster type on cobalt, cream and yellow.">
+<meta name="description" content="Max Nkosi is a design generalist working across design, technology and film.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap">
 <style>
-  *, *::before, *::after { box-sizing: border-box; }
-  /* layout: full-viewport sections in a snapping scroller; 12-column grid, labels in cols 1-3, content in 4-12 */
-  :root {
-    --bg: #f3f4f4;
-    --fg: #111213;
-    --dim: #86898c;
-    --rule: #c3c6c8;
-    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #101112; --fg: #e9eaea; --dim: #787b7e; --rule: #34373a; color-scheme: dark; }
-  }
-  :root[data-theme="dark"] { --bg: #101112; --fg: #e9eaea; --dim: #787b7e; --rule: #34373a; color-scheme: dark; }
+/* VOICE   thoughtful, cinematic, grounded, a little funny. Confident like a debut, never loud for nothing.
+   IDEA    the site is a vinyl record sleeve: front cover, side A (the work), side B (the range), liner notes, credits.
+   PICTURE the cover: Max's brush logo on a cream sleeve, a record sliding out and slowly turning.
+   COLOUR/TYPE cobalt ground, cream sleeve paper, one yellow label accent. Anton (flyer poster) over Archivo.
+   LAYOUT  full-bleed bands; huge words wrap the artwork on the cover; tracklist rows; stacks to one column under 600px. */
+:root{color-scheme:light dark;
+  --cob:light-dark(#2234f5,#1b28c4);
+  --bg:light-dark(#f1ece1,#0c0e22);
+  --ink:light-dark(#111114,#efe9dc);
+  --dim:light-dark(#5d5a55,#a29e95);
+  --rule:light-dark(#d6cfc0,#272a48);
+  --acc:light-dark(#2234f5,#9aa4ff);--paper:#f1ece1;--vinyl:#121214;--sun:#ffd23f;
+  --d:"Anton",Impact,"Arial Narrow",sans-serif;
+  --t:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--t);overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+h2{font:400 clamp(40px,6vw,72px)/1.02 var(--d);margin:0;text-transform:uppercase;text-wrap:balance}
+p{margin:0}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:58ch;text-wrap:pretty}
+.note{font-size:13px;color:var(--dim)}
 
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font: 400 14px/1.6 var(--mono);
-    overflow: hidden;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  .page {
-    height: 100%;
-    max-width: 1080px;
-    margin-inline: auto;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-  }
-  .page::-webkit-scrollbar { display: none; }
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:var(--cob);color:var(--paper);border-bottom:1px solid rgb(255 255 255 / .18)}
+.bar .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.mark{width:72px;aspect-ratio:987/568;background:var(--paper);-webkit-mask:url("logo.svg") center/contain no-repeat;mask:url("logo.svg") center/contain no-repeat;flex:none}
+.bar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.bar nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.bar nav a:hover{background:rgb(255 255 255 / .14)}
 
-  section {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-  .rule {
-    flex: none;
-    overflow: hidden;
-    white-space: nowrap;
-    color: var(--rule);
-    line-height: 1;
-    padding-top: 16px;
-    user-select: none;
-  }
-  .row {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 16px;
-    row-gap: 8px;
-    align-content: center;
-    padding-block: 32px 88px;
-  }
-  .label { grid-column: 1 / span 3; color: var(--dim); }
-  .body { grid-column: 4 / -1; min-width: 0; }
+/* cover */
+.cover{background:var(--cob);color:var(--paper);padding:clamp(24px,4vw,56px) max(5vw,16px) clamp(40px,6vw,88px);overflow:hidden}
+.huge{font:400 clamp(64px,15.5vw,212px)/.86 var(--d);text-transform:uppercase;margin:0;letter-spacing:-.005em}
+.huge.r{text-align:right}
+.art{position:relative;width:min(640px,86vw);aspect-ratio:1.42;margin:clamp(8px,1.5vw,20px) auto;z-index:1}
+.sleeve{position:absolute;left:0;top:0;width:70.4%;aspect-ratio:1;background:var(--paper);color:var(--vinyl);z-index:2;
+  box-shadow:0 30px 60px -20px rgb(0 0 20 / .55),inset 0 0 0 1px rgb(0 0 0 / .06);display:flex;flex-direction:column;justify-content:space-between;padding:7%}
+.sleeve::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgb(255 255 255 / .35),transparent 40%,rgb(0 0 0 / .06));pointer-events:none}
+.sleeve .logo{width:88%;aspect-ratio:987/568;background:var(--vinyl);-webkit-mask:url("logo.svg") left center/contain no-repeat;mask:url("logo.svg") left center/contain no-repeat}
+.sleeve small{display:flex;justify-content:space-between;gap:8px;font:500 clamp(10px,1.4vw,13px)/1.3 var(--t)}
+.disc{position:absolute;right:0;top:0;width:70.4%;aspect-ratio:1;z-index:1}
+.disc svg{width:100%;height:100%;display:block;filter:drop-shadow(0 24px 40px rgb(0 0 20 / .5));animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.disc svg{animation:none}}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:clamp(28px,4vw,56px)}
+.intro .lede{font-size:clamp(19px,2vw,24px);line-height:1.4}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:700}
+.btn.solid{background:var(--sun);color:#111}
+.btn.line{border:1.5px solid rgb(241 236 225 / .6)}
+.btn.line:hover{background:rgb(255 255 255 / .1)}
 
-  pre { margin: 0; font: inherit; white-space: pre; overflow-x: auto; }
-  .logo {
-    grid-column: 1 / -1;
-    width: min(37.5%, 390px, 41.25vh);
-    aspect-ratio: 987 / 568;
-    background: var(--fg);
-    -webkit-mask: url("logo.svg") left center / contain no-repeat;
-    mask: url("logo.svg") left center / contain no-repeat;
-  }
-  p { margin: 0; }
-  .dim { color: var(--dim); }
-  .big { font-size: clamp(16px, 2.2vw, 22px); line-height: 1.4; }
-  pre.list { margin-top: 24px; }
-  .shots {
-    margin-top: 24px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 16px;
-  }
-  .shots figure { margin: 0; min-width: 0; }
-  .shot {
-    aspect-ratio: 4 / 3;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    border: 1px solid var(--rule);
-  }
-  .shot pre { font-size: clamp(7px, 0.9vw, 10px); line-height: 1; overflow: hidden; }
-  .shot.empty pre { color: var(--rule); }
-  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  figcaption { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; }
-  .sub { grid-column: 4 / -1; margin-top: 24px; color: var(--dim); }
+/* side a: tracklist */
+.side{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:16px}
+.tracks{list-style:none;margin:0;padding:0}
+.trk{display:grid;grid-template-columns:72px minmax(0,1.4fr) minmax(0,1fr) 132px;gap:8px 28px;align-items:center;padding:24px 0;border-bottom:1px solid var(--rule)}
+.no{font:400 30px/1 var(--d);color:var(--acc)}
+.trk h3{font:400 clamp(34px,4.6vw,58px)/1 var(--d);text-transform:uppercase;margin:0}
+.trk .role{font-weight:700}
+.trk .tbc{color:var(--dim);font-size:15px}
+.tile{aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:400 52px/1 var(--d);color:var(--paper);position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;width:150%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 5px,rgb(255 255 255 / .08) 5px 6px);left:30%;top:-20%}
+.tile span{position:relative}
+.t1{background:#2234f5}.t2{background:#7a1f2b}.t3{background:#0f6b55}
 
-  .nav {
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    display: flex;
-    gap: 4px;
-    padding: 4px;
-    background: var(--bg);
-    border: 1px solid var(--rule);
-    z-index: 5;
-  }
-  .nav button {
-    font: inherit;
-    font-size: 13px;
-    color: var(--dim);
-    background: none;
-    border: 0;
-    padding: 4px 10px;
-    cursor: pointer;
-  }
-  .nav button:hover, .nav button:focus-visible { color: var(--fg); outline: none; }
-  .nav button[aria-current="true"] { background: var(--fg); color: var(--bg); }
-  .foot { margin-top: 48px; color: var(--dim); }
-  ul { list-style: none; margin: 0; padding: 0; }
-  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--dim); }
-  a:hover, a:focus-visible { background: var(--fg); color: var(--bg); border-color: var(--fg); outline: none; }
-  .c::after { content: "_"; animation: b 1s steps(1) infinite; }
-  @keyframes b { 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .c::after { animation: none; } }
+/* side b: range */
+.range{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);margin-top:clamp(28px,4vw,48px)}
+.field{background:var(--bg);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;min-height:300px}
+.field h3{font:400 clamp(40px,4.8vw,64px)/1 var(--d);text-transform:uppercase;margin:0}
+.field .b{font:400 20px/1 var(--d);color:var(--acc);display:block}
+.field ul{margin:auto 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.field li{border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.sample{margin-top:2px;background:var(--sun);color:#111;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 32px;align-items:center}
+.sample b{font:400 clamp(30px,3.6vw,46px)/1 var(--d);text-transform:uppercase}
 
-  @media (max-width: 640px) {
-    .nav { gap: 0; }
-    .nav button { padding: 4px 7px; }
-    .label, .logo, .sub, .body { grid-column: 1 / -1; }
-  }
+/* liner notes */
+.liner{background:var(--paper);color:#111114}
+:root[data-theme=dark] .liner{background:#16182f;color:#efe9dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .liner{background:#16182f;color:#efe9dc}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px clamp(32px,6vw,96px);margin-top:clamp(24px,3vw,40px)}
+.bio{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:34ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid currentColor;border-color:rgb(128 128 128 / .35)}
+.steps b{font:400 26px/1.1 var(--d);text-transform:uppercase}
+
+/* credits */
+.credits{background:var(--cob);color:var(--paper)}
+.credits h2{font-size:clamp(56px,10vw,150px);line-height:.88}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;margin-top:clamp(28px,4vw,48px);border-top:1.5px solid rgb(241 236 225 / .35);border-left:1.5px solid rgb(241 236 225 / .35)}
+.grid a{border-right:1.5px solid rgb(241 236 225 / .35);border-bottom:1.5px solid rgb(241 236 225 / .35);padding:20px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-decoration:none}
+@media (min-width:1100px){.grid{grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr))}}
+.grid a:hover{background:#1a2ad6}
+.grid small{font-size:13px;opacity:.78}
+.grid strong{font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(40px,6vw,72px);font-size:14px;opacity:.85}
+
+@media (max-width:860px){
+  .trk{grid-template-columns:56px minmax(0,1fr) 96px}
+  .trk .meta,.trk .tbc{grid-column:2/3}
+  .trk .tile{grid-row:1/3;grid-column:3}
+  .range{grid-template-columns:minmax(0,1fr)}
+  .field{min-height:0}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .bar nav a{padding:10px 8px;font-size:14px}
+  .mark{width:56px}
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .cta{justify-content:flex-start}
+  .trk{grid-template-columns:44px minmax(0,1fr) 72px;gap:6px 14px}
+  .no{font-size:22px}
+  .tile{font-size:34px}
+  .sample{grid-template-columns:minmax(0,1fr)}
+  .steps li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
 </style>
 </head>
 <body>
-<main class="page">
-  <section>
-    <div class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</div>
-    <header class="row">
-      <div class="label">~/max</div>
-      <div class="logo" role="img" aria-label="Max Nkosi"></div>
-      <p class="sub">makes things. keeps them small.<br>scroll ↓</p>
-    </header>
-  </section>
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" aria-label="Max Nkosi, back to the top" style="display:flex"><span class="mark"></span></a>
+    <nav aria-label="Sections">
+      <a href="#side-a">Work</a>
+      <a href="#side-b">Range</a>
+      <a href="#liner-notes">About</a>
+      <a href="#credits">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <section>
-    <div class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</div>
-    <div class="row">
-      <div class="label">focus</div>
-      <div class="body">
-        <p class="big">art, design, technology.</p>
-        <pre class="list">art      looking closely.
-design   removing until it works.
-tech     making it run.</pre>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</div>
-    <div class="row">
-      <div class="label">work</div>
-      <div class="body">
-        <p class="big">works and projects.</p>
-        <div class="shots">
-          <figure>
-            <div class="shot"><pre>┌┬┐┌─┐─┐ ┬
-│││├─┤┌┴┬┘
-┴ ┴┴ ┴┴ └─
-──────────────
-focus  ░░░░░░
-work   ░░░░░░
-status ░░░░░░</pre></div>
-            <figcaption><span>01 this site</span><span class="dim">2026</span></figcaption>
-          </figure>
-          <figure>
-            <div class="shot empty"><pre>╲                  ╱
-  ╲              ╱
-    ╲          ╱
-      ╲      ╱
-        ╲  ╱
-        ╱  ╲
-      ╱      ╲
-    ╱          ╲
-  ╱              ╲
-╱                  ╲</pre></div>
-            <figcaption><span class="dim">02 [ empty ]</span><span class="dim">----</span></figcaption>
-          </figure>
-          <figure>
-            <div class="shot empty"><pre>╲                  ╱
-  ╲              ╱
-    ╲          ╱
-      ╲      ╱
-        ╲  ╱
-        ╱  ╲
-      ╱      ╲
-    ╱          ╲
-  ╱              ╲
-╱                  ╲</pre></div>
-            <figcaption><span class="dim">03 [ empty ]</span><span class="dim">----</span></figcaption>
-          </figure>
+<main>
+  <section class="cover" id="top">
+    <div class="wrap">
+      <p class="huge">Design</p>
+      <div class="art" role="img" aria-label="A cream record sleeve with the Max Nkosi brush logo, a black record with a yellow label sliding out of it">
+        <div class="sleeve">
+          <span class="logo"></span>
+          <small><span>Design · Technology · Film</span><span>Vol. 1</span></small>
         </div>
-        <p class="foot">added when finished. not before.</p>
+        <div class="disc"><svg viewBox="0 0 400 400" id="disc" aria-hidden="true"></svg></div>
+      </div>
+      <p class="huge r">Generalist.</p>
+      <div class="intro">
+        <p class="lede">Max Nkosi designs products and tells stories like every project is a debut album. Product design, technology and film, run through one ear.</p>
+        <div class="cta">
+          <a class="btn solid" href="#side-a">Play the work</a>
+          <a class="btn line" href="#credits">Projects, collabs, talks: DMs open</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</div>
-    <div class="row">
-      <div class="label">status</div>
-      <div class="body">
-        <p class="big">learning web development.</p>
-        <pre class="list">mode     one thing at a time.
-roadmap  none.
-next     ship it.</pre>
+  <section class="band" id="side-a">
+    <div class="wrap">
+      <div class="side">
+        <h2>Side A. Selected work</h2>
+        <p class="note">Case studies are being written. Years and summaries to be added.</p>
+      </div>
+      <ol class="tracks">
+        <li class="trk">
+          <span class="no">A1</span>
+          <div class="meta"><h3>Wetility</h3><p class="role">Sole product designer</p></div>
+          <p class="tbc">Case study coming soon</p>
+          <div class="tile t1" aria-hidden="true"><span>W</span></div>
+        </li>
+        <li class="trk">
+          <span class="no">A2</span>
+          <div class="meta"><h3>AC Wines</h3><p class="role">Sole product designer</p></div>
+          <p class="tbc">Case study coming soon</p>
+          <div class="tile t2" aria-hidden="true"><span>AC</span></div>
+        </li>
+        <li class="trk">
+          <span class="no">A3</span>
+          <div class="meta"><h3>Imali</h3><p class="role">Sole product designer</p></div>
+          <p class="tbc">Case study coming soon</p>
+          <div class="tile t3" aria-hidden="true"><span>I</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="side-b" style="padding-top:0">
+    <div class="wrap">
+      <div class="side">
+        <h2>Side B. The range</h2>
+        <p class="note">A generalist, not a jack of all trades. Three fields, one way of working.</p>
+      </div>
+      <div class="range">
+        <article class="field">
+          <span class="b">B1</span>
+          <h3>Design</h3>
+          <p>Products and interfaces, from the first rough sketch to the screen people actually use. Removing things until it works.</p>
+          <ul><li>Product design</li><li>Interface</li><li>Systems</li></ul>
+        </article>
+        <article class="field">
+          <span class="b">B2</span>
+          <h3>Technology</h3>
+          <p>Tools for creative work, and enough code to build what the design needs instead of describing it.</p>
+          <ul><li>Creative tools</li><li>Web</li><li>Prototypes</li></ul>
+        </article>
+        <article class="field">
+          <span class="b">B3</span>
+          <h3>Film</h3>
+          <p>Visual storytelling and the process behind the work, shot and cut so the idea lands in seconds.</p>
+          <ul><li>Short form</li><li>Behind the scenes</li><li>Long form</li></ul>
+        </article>
+      </div>
+      <div class="sample">
+        <b>Sampled from hip-hop</b>
+        <p>The loop, the edit, the flip. Take something that already exists, find the part that hits, and build something new around it.</p>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</div>
-    <div class="row">
-      <div class="label">contact</div>
-      <div class="body">
-        <ul>
-          <li>maxnkosi28@gmail.com</li>
-          <li><a href="https://github.com/maxnkosi" target="_blank" rel="noopener">github.com/maxnkosi</a></li>
-        </ul>
-        <p class="foot">reply time: eventually.<br>no cookies. no tracking. no framework.<br><span class="c">$ </span></p>
+  <section class="band liner" id="liner-notes">
+    <div class="wrap">
+      <h2>Liner notes</h2>
+      <div class="cols">
+        <div>
+          <p class="bio">Max Nkosi is a design generalist working across design, technology and film. He was the sole product designer on Wetility, AC Wines and Imali, and shares the ideas and process behind the work as @maxnkosi_.</p>
+        </div>
+        <ol class="steps" aria-label="How a project gets made">
+          <li><b>Listen</b><p>Start with the people and the problem. Find the hook before touching a tool.</p></li>
+          <li><b>Sketch</b><p>Rough it out fast. Many takes, most of them thrown away.</p></li>
+          <li><b>Build</b><p>Design it for real, in the material it will live in, and test it with real hands.</p></li>
+          <li><b>Cut</b><p>Edit like a film. Whatever doesn't move the story goes.</p></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</div>
-    <div class="row">
-      <div class="label">more</div>
-      <div class="body"><p class="dim">[ reserved ]</p></div>
+  <section class="band credits" id="credits">
+    <div class="wrap">
+      <h2>Credits.<br>Your project next.</h2>
+      <p class="lede" style="margin-top:20px">Projects, collabs, talks: DMs open.</p>
+      <div class="grid">
+        <a href="mailto:maxnkosi28@gmail.com"><small>Email</small><strong>maxnkosi28@gmail.com</strong></a>
+        <a href="https://www.instagram.com/maxnkosi_/" target="_blank" rel="noopener"><small>Instagram</small><strong>@maxnkosi_</strong></a>
+        <a href="https://www.tiktok.com/@maxnkosi_" target="_blank" rel="noopener"><small>TikTok</small><strong>@maxnkosi_</strong></a>
+        <a href="https://www.youtube.com/@maxnkosi_" target="_blank" rel="noopener"><small>YouTube</small><strong>@maxnkosi_</strong></a>
+        <a href="https://github.com/maxnkosi" target="_blank" rel="noopener"><small>GitHub</small><strong>maxnkosi</strong></a>
+      </div>
+      <div class="foot">
+        <span>© 2026 Max Nkosi</span>
+        <span>No cookies. No tracking. Just the record.</span>
+      </div>
     </div>
   </section>
 </main>
-<nav class="nav" aria-label="sections">
-  <button type="button" data-i="0" aria-current="true">max</button>
-  <button type="button" data-i="1">focus</button>
-  <button type="button" data-i="2">work</button>
-  <button type="button" data-i="3">status</button>
-  <button type="button" data-i="4">contact</button>
-  <button type="button" data-i="5">more</button>
-</nav>
+
 <script>
-  (function () {
-    var page = document.querySelector(".page");
-    var secs = Array.prototype.slice.call(page.querySelectorAll("section"));
-    var btns = Array.prototype.slice.call(document.querySelectorAll(".nav button"));
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function mark(i) {
-      btns.forEach(function (b, j) { b.setAttribute("aria-current", i === j ? "true" : "false"); });
-    }
-    /* snap: the next section must be 3% in view to take over, otherwise the page returns */
-    var SNAP = 0.03, cur = 0, idle, busyT, busy = false, touching = false;
-    function go(i) {
-      cur = Math.max(0, Math.min(secs.length - 1, i));
-      busy = true;
-      page.scrollTo({ top: cur * page.clientHeight, behavior: still ? "auto" : "smooth" });
-      clearTimeout(busyT);
-      busyT = setTimeout(function () { busy = false; }, still ? 50 : 700);
-    }
-    function settle() {
-      if (busy || touching) return;
-      var d = page.scrollTop / page.clientHeight - cur, n = 0;
-      if (d > 0) n = Math.floor(d + (1 - SNAP)); else if (d < 0) n = Math.ceil(d - (1 - SNAP));
-      go(cur + n);
-    }
-    page.addEventListener("scroll", function () {
-      if (busy) return;
-      clearTimeout(idle);
-      idle = setTimeout(settle, 120);
-    });
-    page.addEventListener("touchstart", function () { touching = true; clearTimeout(idle); }, { passive: true });
-    page.addEventListener("touchend", function () { touching = false; idle = setTimeout(settle, 120); }, { passive: true });
-    page.addEventListener("touchcancel", function () { touching = false; idle = setTimeout(settle, 120); }, { passive: true });
-    window.addEventListener("resize", function () { page.scrollTop = cur * page.clientHeight; });
-    window.addEventListener("keydown", function (e) {
-      if (e.target.closest && e.target.closest("button, a")) return;
-      var k = e.key, step = 0;
-      if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) step = 1;
-      else if (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) step = -1;
-      else if (k === "Home") step = -secs.length;
-      else if (k === "End") step = secs.length;
-      if (!step) return;
-      e.preventDefault();
-      go(cur + step);
-    });
-    btns.forEach(function (b) {
-      b.addEventListener("click", function () { go(+b.dataset.i); });
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) mark(secs.indexOf(e.target)); });
-    }, { root: page, threshold: 0.5 });
-    secs.forEach(function (s) { io.observe(s); });
-  })();
+{
+  const s = document.getElementById('disc');
+  let g = '<circle cx="200" cy="200" r="198" fill="#121214"/>';
+  for (let r = 190; r > 84; r -= 4) {
+    const o = (r % 12 === 2) ? .16 : .07;
+    g += `<circle cx="200" cy="200" r="${r}" fill="none" stroke="#fff" stroke-opacity="${o}" stroke-width="1"/>`;
+  }
+  g += '<path d="M200 2 A198 198 0 0 1 398 200 L200 200Z" fill="url(#sh)" opacity=".5"/>';
+  g += '<defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+  g += '<circle cx="200" cy="200" r="76" fill="#ffd23f"/>';
+  g += '<circle cx="200" cy="200" r="66" fill="none" stroke="#111" stroke-opacity=".25"/>';
+  g += '<text x="200" y="168" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="22" fill="#111">MAX NKOSI</text>';
+  g += '<text x="200" y="246" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="10" fill="#111">SIDE A · 33⅓</text>';
+  g += '<circle cx="200" cy="200" r="6" fill="#0c0e22"/>';
+  s.innerHTML = g;
+}
 </script>
 </body>
 </html>
