@@ -1,7 +1,7 @@
 - 👋 Hi, I’m Max
 - 👀 I’m interested in Art, Design & Tech
 - 🌱 I’m currently learning Web Development
-- 📫 maxnkosi28@gmail.com
+- 📫 [max@maxnkosi.com](mailto:max@maxnkosi.com)
 
 <!---
 maxnkosi/maxnkosi is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
